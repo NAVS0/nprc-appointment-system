@@ -1,0 +1,147 @@
+/* NPRC color palette — loaded last, overrides styles.css and theme.css.
+   Based on the PSU HRMS look: cool light page, white cards, deep navy text,
+   a navy-to-royal-blue gradient for feature panels, royal blue for actions.
+   (The previous ivory / Oxford / forest palette is saved in palette.ivory-backup.css.) */
+:root {
+  --navy: #0f1b3d;          /* text and dark surfaces */
+  --royal: #2e46c8;         /* links, buttons, selections */
+  --hero: linear-gradient(115deg, #070d24 0%, #14205a 55%, #2d3f9f 100%);
+
+  --bg: #f4f6fb; --surface: #ffffff; --sunk: #eef1f8;
+  --line: #e3e7f0; --line-strong: #cdd4e3;
+  --fg: #0f1b3d; --muted: #5b6683; --faint: #a3acc2;
+  --accent: #2e46c8; --accent-ink: #ffffff; --accent-soft: #e9edfc;
+  --band: #0f1b3d; --band-fg: #ffffff; --band-muted: #b7c1e2;
+  --pending: #a8650b; --pending-bg: #fdf1dc; --ok: #1d7a3a; --ok-bg: #e2f4e7; --bad: #c0392b; --bad-bg: #fbe5e2;
+  --done: #2e46c8; --done-bg: #e9edfc; --off: #6b7489; --off-bg: #eef0f5;
+  /* old theme names point at the new colours */
+  --ivory: #ffffff; --oxford: #0f1b3d; --forest: #2e46c8;
+  --r: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1020; --surface: #111933; --sunk: #172146; --line: #243055; --line-strong: #33427a;
+    --fg: #e8ecf8; --muted: #9aa5c4; --faint: #56617f;
+    --accent: #7d93ff; --accent-ink: #0a1020; --accent-soft: #1b2756;
+    --band: #0a1330; --band-fg: #ffffff; --band-muted: #9fb0e4;
+    --pending: #f0b45a; --pending-bg: #3a2a12; --ok: #5fd39b; --ok-bg: #143425; --bad: #f08178; --bad-bg: #3d1a18;
+    --done: #7d93ff; --done-bg: #1b2756; --off: #949bab; --off-bg: #1c2540;
+    --ivory: #ffffff; --oxford: #0f1b3d; --forest: #7d93ff;
+  }
+}
+body { background: var(--bg); color: var(--fg); }
+input::placeholder, textarea::placeholder { color: var(--faint); }
+
+/* ---------- white top bar, like the HRMS header ---------- */
+.topbar { background: var(--surface); color: var(--fg); border-bottom: 1px solid var(--line); box-shadow: 0 1px 2px rgb(15 27 61 / .04); }
+.brand small { color: var(--muted); }
+.brand-mark { background: var(--hero); color: #fff; box-shadow: 0 0 0 1px var(--line); }
+.who:hover { background: var(--sunk); }
+.who-text small { color: var(--muted); }
+.avatar { background: var(--accent-soft); color: var(--accent); }
+.bell-btn { border-color: var(--line-strong); color: var(--fg); background: var(--surface); }
+.btn.on-dark { color: var(--fg); border-color: var(--line-strong); background: var(--surface); }
+.mainnav a { color: var(--muted); }
+.mainnav a:hover { color: var(--fg); }
+.mainnav a.active { color: var(--accent); border-bottom-color: var(--accent); border-bottom-width: 2px; }
+
+/* ---------- page and footer ---------- */
+.footer { background: transparent; color: var(--muted); box-shadow: none; clip-path: none; border-top: 1px solid var(--line); }
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.shell > .content { flex: 1; width: 100%; }
+.page-head h1, .h2, .section-h, .stat b, .cal-head strong { color: var(--fg); }
+
+/* ---------- cards: white with a soft shadow ---------- */
+.card, .appt, .agenda li, .scroll, .stats {
+  background: var(--surface); border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgb(15 27 61 / .04), 0 6px 18px rgb(15 27 61 / .05);
+}
+.stats { gap: 14px; background: transparent; border: 0; box-shadow: none; overflow: visible; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: 0 1px 2px rgb(15 27 61 / .04), 0 6px 18px rgb(15 27 61 / .05); padding: 18px 20px; }
+.stat span { color: var(--muted); }
+.stat.attention b { color: var(--pending); }
+
+/* ---------- navy gradient feature panels ---------- */
+.auth-brand { background: var(--hero); }
+.split.narrow-left > aside { background: var(--hero); color: #fff; }
+.split.narrow-left > aside .back { color: #fff; }
+.split.narrow-left .sum .k, .split.narrow-left .sum .line { color: var(--band-muted); }
+.split.narrow-left .sum .svc { color: #fff; }
+.auth { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+
+/* ---------- buttons and links ---------- */
+a, .linkbtn { color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); box-shadow: 0 1px 0 rgb(0 0 0 / .06), 0 4px 12px rgb(46 70 200 / .22); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.07); }
+.btn.ghost { border-color: var(--line-strong); color: var(--fg); background: var(--surface); }
+.btn.ghost:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- options: white tiles; selected = solid navy, like the HRMS buttons ---------- */
+.chip, .types button, .seg button, .filters button {
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--fg); border-radius: 10px;
+}
+.filters button { border-radius: 999px; }
+.chip:hover, .types button:hover, .seg button:hover, .filters button:hover { border-color: var(--accent); }
+.chip[aria-pressed="true"], .types button[aria-pressed="true"], .seg button[aria-pressed="true"], .filters button[aria-pressed="true"] {
+  background: var(--navy); border-color: var(--navy); color: #fff; box-shadow: none;
+}
+.types button[aria-pressed="true"] span, .seg button[aria-pressed="true"] span, .chip[aria-pressed="true"] .cap { color: #b7c1e2; }
+.types button span, .seg button span { color: var(--muted); }
+@media (prefers-color-scheme: dark) {
+  .chip[aria-pressed="true"], .types button[aria-pressed="true"], .seg button[aria-pressed="true"], .filters button[aria-pressed="true"] {
+    background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
+  }
+  .types button[aria-pressed="true"] span, .seg button[aria-pressed="true"] span { color: #1b2756; }
+}
+.svcinfo { background: var(--accent-soft); color: var(--fg); border: 0; border-radius: 10px; padding: 10px 12px; }
+.q-label, .field-label { color: var(--fg); }
+
+/* ---------- steps ---------- */
+.steps li { color: var(--muted); }
+.steps li.on { color: var(--fg); }
+.steps li.on i { background: var(--navy); border-color: var(--navy); color: #fff; }
+.steps li.done i { background: var(--accent); border-color: var(--accent); color: #fff; }
+@media (prefers-color-scheme: dark) { .steps li.on i { background: #fff; border-color: #fff; color: var(--navy); } }
+
+/* ---------- calendar and time slots: chosen date and time in royal blue ---------- */
+.lock { background: var(--sunk); border: 0; color: var(--muted); }
+.day { background: var(--surface); border: 1px solid var(--line); color: var(--fg); border-radius: 10px; }
+.day:hover:not(:disabled) { border-color: var(--accent); background: var(--surface); }
+.day:disabled { background: transparent; border-color: transparent; color: var(--faint); }
+.day.today { box-shadow: none; border-color: var(--navy); border-width: 1.5px; }
+.day[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.day small { color: var(--muted); }
+.day small.few { color: var(--pending); }
+.day[aria-pressed="true"] small { color: #dfe5ff; }
+.time { background: var(--surface); border: 1px solid var(--line-strong); color: var(--fg); border-radius: 10px; font-weight: 600; }
+.time:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+.time:disabled { border-color: var(--line); background: transparent; color: var(--faint); }
+.time[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.period, .dow span { color: var(--muted); }
+.allday { background: var(--accent-soft); }
+.allday-free { color: var(--accent); background: var(--surface); }
+
+/* ---------- appointment cards ---------- */
+.datebox { background: var(--accent-soft); }
+.datebox .d { color: var(--navy); }
+.datebox .m, .datebox .w { color: var(--accent); }
+.note { background: var(--sunk); color: var(--fg); }
+.note.lab { background: var(--accent-soft); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; }
+.tag { color: var(--muted); border-color: var(--line-strong); }
+@media (prefers-color-scheme: dark) { .datebox .d { color: var(--fg); } }
+
+/* ---------- tables and schedule: light headers like the HRMS cards ---------- */
+.table th, .grid th { background: var(--sunk); color: var(--muted); }
+.grid th.today { color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); }
+.grid td.tcol, .grid tr.lunch td { background: var(--sunk); }
+.grid tr.allday-row td { background: #f7f8fd; }
+.grid tr.allday-row td.tcol { background: var(--sunk); color: var(--fg); }
+.closed-tag { color: var(--bad); }
+@media (prefers-color-scheme: dark) { .grid tr.allday-row td { background: var(--surface); } }
+
+/* ---------- report bars ---------- */
+.bar-fill { background: var(--accent); }
+
+/* keep the chosen day and time blue while the mouse is over them */
+.day[aria-pressed="true"], .day[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
+.time[aria-pressed="true"], .time[aria-pressed="true"]:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }

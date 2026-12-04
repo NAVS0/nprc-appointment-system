@@ -1,0 +1,60 @@
+/* Same geometric sans as the PSU HRMS (must stay the first line of this file) */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+
+/* =====================================================================
+   Closer match to the PSU HRMS screenshot
+   ===================================================================== */
+:root {
+  --f-display: "Outfit", "Instrument Sans", system-ui, sans-serif;
+  --f-body: "Outfit", "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bg: #f5f6f8;                 /* neutral light grey page */
+  --hero: linear-gradient(100deg, #060a1d 0%, #111a48 45%, #26398c 100%);
+}
+@media (prefers-color-scheme: dark) { :root { --bg: #0a1020; } }
+body { font-size: 15.5px; }
+h1, h2, h3, .hero h1, .page-head h1, .section-title h2, .panel-head h2, .stat-card b, .side-head strong { font-family: var(--f-display); font-weight: 600; letter-spacing: -0.01em; }
+
+/* top bar: brand in two lines with a divider, spaced-out uppercase name */
+.appbar { box-shadow: none; }
+.brand-text strong { letter-spacing: .16em; font-weight: 500; }
+.appbar .brand-mark { border-radius: 14px; background: var(--surface); color: var(--navy); border: 1px solid var(--line); box-shadow: 0 2px 6px rgb(15 27 61 / .08); }
+.signout { border-radius: 14px; box-shadow: 0 1px 3px rgb(15 27 61 / .06); }
+
+/* main content sits inside one large white panel */
+.main-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 28px; padding: 28px; box-shadow: 0 1px 2px rgb(15 27 61 / .03); }
+@media (max-width: 960px) { .main-panel { padding: 16px; border-radius: 20px; } }
+.main-panel .page-head { background: transparent; border: 0; box-shadow: none; padding: 4px 4px 8px; }
+
+/* sidebar: light blue head, grey icon tiles, active item with a blue dot */
+.sidebar { border-radius: 22px; box-shadow: 0 1px 2px rgb(15 27 61 / .03); }
+.side-head { background: #f0f3fc; border-bottom: 1px solid var(--line); }
+.side-head-icon { background: #23379e; border-radius: 14px; width: 48px; height: 48px; }
+.side-user { border-top: 0; }
+.side-icon { background: #f1f3f7; color: #4b5675; border-radius: 12px; width: 38px; height: 38px; }
+.side-link { font-weight: 400; font-size: 15px; padding: 7px 10px; }
+.side-link.active { background: #eef2ff; border-color: #c9d3f7; box-shadow: inset 3px 0 0 #2e46c8; font-weight: 500; }
+.side-link.active::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #2e46c8; margin-left: auto; }
+.side-group-title { font-weight: 500; letter-spacing: .18em; }
+.avatar.lg { background: #eef2ff; color: #6f83d9; font-weight: 500; font-size: 15px; width: 46px; height: 46px; }
+@media (prefers-color-scheme: dark) {
+  .side-head { background: var(--sunk); }
+  .side-icon { background: var(--sunk); color: var(--muted); }
+  .side-link.active { background: var(--accent-soft); border-color: var(--line-strong); }
+  .avatar.lg { background: var(--accent-soft); color: var(--accent); }
+}
+
+/* banner: flatter, like "Welcome, ..." */
+.hero { border-radius: 18px; box-shadow: none; padding: 40px 42px; }
+.hero::after { display: none; }
+.hero-eyebrow { letter-spacing: .24em; font-weight: 500; color: #e6eaf8; }
+.hero h1 { font-size: clamp(30px, 4.2vw, 46px); }
+.btn.light { border-radius: 10px; box-shadow: none; font-weight: 600; }
+
+/* stat and quick cards: white, thin border, gentle shadow, title text in navy */
+.stat-card, .quick-card, .panel { border-radius: 18px; box-shadow: 0 1px 3px rgb(15 27 61 / .06); }
+.stat-label { font-size: 15px; }
+.stat-card b { font-size: 36px; }
+.quick-card { padding: 20px 22px; }
+.quick-text strong { font-weight: 600; font-size: 16.5px; }
+.quick-text span { font-size: 14.5px; }
+.quick-card:hover { box-shadow: 0 4px 14px rgb(46 70 200 / .10); }

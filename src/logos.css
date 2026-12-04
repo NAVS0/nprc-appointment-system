@@ -1,0 +1,19 @@
+/* PSU seal + NPRC logo tiles */
+.logos { display: inline-flex; align-items: center; gap: 8px; flex: none; }
+.logo-tile { width: calc(var(--logo) + 8px); height: calc(var(--logo) + 8px); border-radius: 50%; background: #fff; display: grid; place-items: center; border: 1px solid #e3e7f0; box-shadow: 0 2px 6px rgb(15 27 61 / .08); overflow: hidden; }
+.logo-tile.nprc { border-radius: 14px; }
+.logo-tile img { width: var(--logo); height: var(--logo); object-fit: contain; display: block; }
+.logo-tile.nprc img { width: calc(var(--logo) - 6px); height: calc(var(--logo) - 6px); }
+.logos.on-navy .logo-tile { border-color: rgb(255 255 255 / .35); box-shadow: 0 6px 18px rgb(0 0 0 / .25); }
+
+/* app top bar: logos replace the old icon tile */
+.appbar .brand { gap: 14px; }
+.appbar .brand-mark { display: none; }
+.side-head-logo { width: 52px; height: 52px; border-radius: 14px; background: #fff; border: 1px solid #dfe5f5; display: grid; place-items: center; flex: none; box-shadow: 0 2px 6px rgb(15 27 61 / .06); }
+.side-head-logo img { width: 40px; height: 40px; object-fit: contain; }
+@media (max-width: 520px) { .appbar-logos .logo-tile.nprc { display: none; } }
+
+/* sign-in pages */
+.auth2-brand-top { gap: 16px; }
+.auth2-mobile-brand { gap: 12px; }
+@media (max-width: 380px) { .auth2-mobile-brand .auth2-org { display: none; } }

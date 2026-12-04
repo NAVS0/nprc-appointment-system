@@ -1,0 +1,162 @@
+/* ---------- 70 / 20 / 10 balance ----------
+   70% ivory: page and cards.
+   20% Oxford blue: header, footer, table headers, summary panel, sign-in panel, text and outlines.
+   10% forest green: only primary buttons, selected options, links and "approved/done" marks. */
+/* a softer, warmer ivory than plain #fffff0, which looks yellow-green on screen */
+:root {
+  --ivory: #fbf8ef;          /* page background */
+  --bg: #fbf8ef;
+  --surface: #fffdf8;        /* cards: a lighter ivory so they lift off the page */
+  --sunk: #f3eee0;           /* calendar days, info boxes, table stripes */
+  --line: #e6dfcc;           /* borders */
+  --muted: #5d6578;
+  --band-fg: #fbf8ef;        /* ivory text on Oxford blue */
+  --accent-ink: #fbf8ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ivory: #fbf8ef; --band-fg: #fbf8ef; }
+}
+
+/* cards sit on the ivory page with a soft Oxford-tinted shadow */
+.card, .appt, .agenda li, .scroll { box-shadow: 0 1px 2px rgb(0 33 71 / 0.05), 0 4px 14px rgb(0 33 71 / 0.05); }
+
+/* form fields in light ivory with a clear focus ring */
+input, select, textarea { background: var(--surface); }
+input:focus, select:focus, textarea:focus { border-color: var(--fg); }
+
+
+/* Oxford blue footer band, full width */
+.footer {
+  background: var(--band); color: var(--band-muted); border-top: 0;
+  box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax);
+  padding-top: 18px; padding-bottom: 18px; margin-top: 12px;
+}
+
+/* sign-in page: Oxford panel takes a smaller share */
+.auth { grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); }
+
+/* booking steps 2–3: summary panel in Oxford blue */
+.split.narrow-left > aside { background: var(--band); color: var(--band-fg); border-radius: var(--r) 0 0 var(--r); }
+.split.narrow-left > aside .back { color: var(--band-fg); }
+.split.narrow-left .sum .k, .split.narrow-left .sum .line { color: var(--band-muted); }
+.split.narrow-left .sum .svc { color: var(--band-fg); }
+@media (max-width: 820px) { .split.narrow-left > aside { border-radius: var(--r) var(--r) 0 0; } }
+
+/* table and schedule headers in Oxford blue */
+.table th, .grid th { background: var(--band); color: var(--band-fg); }
+.grid th.today { color: var(--band-fg); box-shadow: inset 0 -3px 0 var(--forest); }
+.closed-tag { color: #f5b3ad; }
+
+/* time slots and steps outlined in Oxford (text colour); green only when chosen */
+.time { border-color: var(--fg); color: var(--fg); }
+.time:hover:not(:disabled) { background: var(--sunk); }
+.time[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.steps li.on i { border-color: var(--fg); color: var(--fg); }
+
+/* calendar day counts in neutral text, amber when few or full */
+.day small { color: var(--muted); }
+.day.today { box-shadow: inset 0 -3px 0 var(--fg); }
+
+/* links in body text stay forest green; numbers and headings Oxford */
+.stat b, .page-head h1, .h2, .section-h { color: var(--fg); }
+
+/* keep green to 10%: whole-day schedule row in ivory, not green */
+.grid tr.allday-row td { background: var(--sunk); }
+.grid tr.allday-row td.tcol { background: var(--sunk); }
+
+/* footer stays at the bottom on short pages */
+.shell { min-height: 100vh; display: flex; flex-direction: column; }
+.shell > .content { flex: 1; width: 100%; }
+
+/* lab notes: light Oxford tint instead of green */
+.note.lab { background: rgb(0 33 71 / 0.06); border-left: 3px solid var(--fg); border-radius: 0 6px 6px 0; }
+@media (prefers-color-scheme: dark) { .note.lab { background: rgb(251 248 239 / 0.06); } }
+
+/* all text in Oxford blue; secondary text in a lighter Oxford blue (still easy to read) */
+:root { --fg: #002147; --muted: #4a5f80; --faint: #9aa7bd; }
+@media (prefers-color-scheme: dark) {
+  :root { --fg: #f4f2e2; --muted: #a2adc2; --faint: #5a6780; }  /* dark mode keeps light text */
+}
+body, input, select, textarea, .chip, .types button, .seg button, .filters button, .day, .icon, .kv dd { color: var(--fg); }
+input::placeholder, textarea::placeholder { color: var(--faint); }
+
+/* =====================================================================
+   Polish pass: clean ivory, confident Oxford selections, green for key actions
+   ===================================================================== */
+:root {
+  --bg: #faf7ee;            /* ivory page */
+  --surface: #fffefa;       /* ivory-white cards */
+  --sunk: #f3efe3;          /* used sparingly */
+  --line: #e4ddca;
+  --line-strong: #cfc6ad;
+  --r: 14px;
+}
+@media (prefers-color-scheme: dark) { :root { --line-strong: #34486a; } }
+
+/* cards: a touch more space and a softer edge */
+.card { border-color: var(--line); }
+.split > section, .split > aside { padding: 26px; }
+.q { gap: 10px; }
+.q-label, .field-label { font-size: 13.5px; letter-spacing: 0.01em; }
+
+/* selectable options: outlined ivory tiles; selected = solid Oxford blue with ivory text */
+.chip, .types button, .seg button {
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 10px;
+  transition: border-color .15s, background .15s, color .15s;
+}
+.chip:hover, .types button:hover, .seg button:hover { border-color: var(--fg); }
+.chip[aria-pressed="true"], .types button[aria-pressed="true"], .seg button[aria-pressed="true"] {
+  background: var(--oxford); border-color: var(--oxford); color: var(--ivory); box-shadow: none; font-weight: 600;
+}
+.types button[aria-pressed="true"] span, .seg button[aria-pressed="true"] span,
+.chip[aria-pressed="true"] .cap { color: #c9d4e8; }
+@media (prefers-color-scheme: dark) {
+  .chip[aria-pressed="true"], .types button[aria-pressed="true"], .seg button[aria-pressed="true"] {
+    background: var(--ivory); border-color: var(--ivory); color: var(--oxford);
+  }
+  .types button[aria-pressed="true"] span, .seg button[aria-pressed="true"] span, .chip[aria-pressed="true"] .cap { color: #4a5f80; }
+}
+.filters button[aria-pressed="true"] { background: var(--oxford); border-color: var(--oxford); color: var(--ivory); }
+
+/* service description: a quiet note, not a beige block */
+.svcinfo { background: transparent; border-left: 3px solid var(--line-strong); border-radius: 0; padding: 4px 0 4px 12px; }
+
+/* calendar: outlined day tiles on ivory; chosen day in forest green */
+.cal-head strong { color: var(--fg); }
+.day { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+.day:hover:not(:disabled) { border-color: var(--fg); background: var(--surface); }
+.day:disabled { background: transparent; border-color: transparent; }
+.day.today { box-shadow: none; border-color: var(--fg); border-width: 1.5px; }
+.day[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.day small { color: var(--muted); }
+.day small.few { color: var(--pending); }
+.lock { background: transparent; border: 1px dashed var(--line-strong); color: var(--muted); }
+
+/* time slots: ivory tiles with an Oxford outline on hover; chosen time in forest green */
+.time { background: var(--surface); border: 1px solid var(--line-strong); color: var(--fg); border-radius: 10px; font-weight: 600; }
+.time:hover:not(:disabled) { border-color: var(--fg); background: var(--surface); }
+.time:disabled { border-color: var(--line); background: transparent; }
+.period { color: var(--muted); }
+.slots { border-top-color: var(--line); }
+
+/* steps: current step solid Oxford, finished steps forest green */
+.steps li.on i { background: var(--oxford); border-color: var(--oxford); color: var(--ivory); }
+.steps li.done i { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (prefers-color-scheme: dark) { .steps li.on i { background: var(--ivory); border-color: var(--ivory); color: var(--oxford); } }
+
+/* buttons: forest green primary with a slight lift; ghost buttons outlined in Oxford */
+.btn.primary { box-shadow: 0 1px 0 rgb(0 0 0 / .08), 0 2px 8px rgb(29 122 29 / .18); }
+.btn.primary:hover:not(:disabled) { filter: brightness(1.06); }
+.btn.ghost { border-color: var(--line-strong); }
+.btn.ghost:hover:not(:disabled) { border-color: var(--fg); }
+
+/* stats: Oxford numbers on ivory with a thin Oxford top edge */
+.stats { background: var(--line); }
+.stat { background: var(--surface); box-shadow: inset 0 3px 0 var(--oxford); }
+.stat.attention { box-shadow: inset 0 3px 0 var(--pending); }
+
+/* appointment cards: date tile in Oxford with ivory text */
+.datebox { background: var(--oxford); }
+.datebox .d { color: var(--ivory); }
+.datebox .m, .datebox .w { color: #a7b6d1; }
+.note { background: var(--sunk); }

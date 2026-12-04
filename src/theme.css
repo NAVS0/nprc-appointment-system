@@ -1,0 +1,25 @@
+/* NPRC color theme — loaded after styles.css and overrides its colors.
+   Ivory: main background. Oxford blue: header, sign-in panel, headings and text.
+   Forest green: buttons, selected items and links. Amber still marks "on hold". */
+:root {
+  --ivory: #fffff0; --oxford: #002147; --forest: #228b22;
+  --bg: #fffff0; --surface: #ffffff; --sunk: #f6f4e4; --line: #e3e0c9; --fg: #0d2346; --muted: #586379; --faint: #a9aeb9;
+  --accent: #1d7a1d; --accent-ink: #fffff0; --accent-soft: #e4f2df;
+  --band: #002147; --band-fg: #fffff0; --band-muted: #a7b6d1;
+  --pending: #a8650b; --pending-bg: #fbefd9; --ok: #1d7a1d; --ok-bg: #e4f2df; --bad: #b0322b; --bad-bg: #f8e1df;
+  --done: #2b4f8a; --done-bg: #e3e9f5; --off: #6e7480; --off-bg: #eeede4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a1426; --surface: #101d35; --sunk: #15243f; --line: #243652; --fg: #f4f2e2; --muted: #a2adc2; --faint: #5a6780;
+    --accent: #5cc25c; --accent-ink: #06210a; --accent-soft: #16331f;
+    --band: #001633; --band-fg: #fffff0; --band-muted: #8fa3c6;
+    --pending: #f0b45a; --pending-bg: #3a2a12; --ok: #5cc25c; --ok-bg: #16331f; --bad: #f08178; --bad-bg: #3d1a18;
+    --done: #9db8ec; --done-bg: #1a2c4d; --off: #949bab; --off-bg: #1c2840;
+  }
+}
+
+/* ivory "N" tile with Oxford blue letter, forest green under the active menu item and on the avatar */
+.brand-mark { background: var(--ivory); color: var(--oxford); }
+.mainnav a.active { border-bottom-color: var(--forest); border-bottom-width: 3px; }
+.avatar { background: var(--forest); color: var(--ivory); }

@@ -1,0 +1,29 @@
+/* Always use the light PSU HRMS look, even when the computer is in dark mode.
+   Loaded last: it puts back the light colours that the dark-mode rules replace. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: light;
+    --bg: #f5f6f8; --surface: #ffffff; --sunk: #eef1f8;
+    --line: #e3e7f0; --line-strong: #cdd4e3;
+    --fg: #0f1b3d; --muted: #5b6683; --faint: #a3acc2;
+    --accent: #2e46c8; --accent-ink: #ffffff; --accent-soft: #e9edfc;
+    --band: #0f1b3d; --band-fg: #ffffff; --band-muted: #b7c1e2;
+    --pending: #a8650b; --pending-bg: #fdf1dc; --ok: #1d7a3a; --ok-bg: #e2f4e7; --bad: #c0392b; --bad-bg: #fbe5e2;
+    --done: #2e46c8; --done-bg: #e9edfc; --off: #6b7489; --off-bg: #eef0f5;
+    --ivory: #ffffff; --oxford: #0f1b3d; --forest: #2e46c8;
+  }
+  /* selected options: solid navy with white text */
+  .chip[aria-pressed="true"], .types button[aria-pressed="true"], .seg button[aria-pressed="true"], .filters button[aria-pressed="true"] {
+    background: #0f1b3d; border-color: #0f1b3d; color: #fff;
+  }
+  .types button[aria-pressed="true"] span, .seg button[aria-pressed="true"] span, .chip[aria-pressed="true"] .cap { color: #b7c1e2; }
+  .steps li.on i { background: #0f1b3d; border-color: #0f1b3d; color: #fff; }
+  .datebox .d { color: #0f1b3d; }
+  .grid tr.allday-row td { background: #f7f8fd; }
+  .note.lab { background: #e9edfc; }
+  /* sidebar */
+  .side-head { background: #f0f3fc; }
+  .side-icon { background: #f1f3f7; color: #4b5675; }
+  .side-link.active { background: #eef2ff; border-color: #c9d3f7; }
+  .avatar.lg { background: #eef2ff; color: #6f83d9; }
+}
