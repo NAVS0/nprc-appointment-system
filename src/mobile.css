@@ -42,3 +42,33 @@ html, body { overflow-x: clip; max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) { .sidebar, .sidebar.open { transition: none; } }
+
+/* ---------- notifications ---------- */
+.bell-panel { display: flex; flex-direction: column; max-height: min(520px, calc(100dvh - 96px)); }
+.bell-panel ul { flex: 1 1 auto; min-height: 0; max-height: none; overscroll-behavior: contain; }
+.bell-panel li button { overflow-wrap: anywhere; }
+.bell-head { gap: 12px; }
+.bell-head .linkbtn { white-space: nowrap; }
+
+@media (max-width: 640px) {
+  /* on phones the panel drops down full width under the top bar instead of hanging off the left edge */
+  .bell { position: static; }
+  .bell-panel {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 70px);
+    left: max(10px, env(safe-area-inset-left, 0px));
+    right: max(10px, env(safe-area-inset-right, 0px));
+    width: auto;
+    max-height: calc(100dvh - 90px);
+    border-radius: 16px;
+    z-index: 60;
+  }
+  .bell-head { padding: 14px 16px; }
+  .bell-head strong { font-size: 16px; }
+  .bell-head .linkbtn { padding: 8px 4px; font-size: 14px; }
+  .bell-panel li button { padding: 14px 16px; gap: 4px; }
+  .bell-panel li strong { font-size: 15px; }
+  .bell-panel li span { font-size: 14px; }
+  .bell-panel li small { font-size: 12.5px; }
+  .bell-empty { padding: 22px 16px; font-size: 14.5px; }
+}
