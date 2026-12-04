@@ -140,3 +140,4 @@ columns, rules and services are added.
 ## Changing lab hours or booking window
 - Screen: `HOURS` and `MAX_DAYS_AHEAD` in `src/lib/constants.js`
 - Database: the `valid_hours` check and the 60-day rule in `appointments_before_insert()` in `schema.sql`
+# nprc-appointment-system
