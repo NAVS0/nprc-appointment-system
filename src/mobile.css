@@ -1,0 +1,44 @@
+/* Phone and tablet fixes. Loaded last. */
+
+/* never let the page slide sideways (clip keeps the sticky top bar working) */
+html, body { overflow-x: clip; max-width: 100%; }
+
+@media (max-width: 960px) {
+  /* slide-in menu: exactly the screen's height, and it scrolls by itself */
+  .sidebar {
+    align-self: stretch;            /* was "start", which made the menu as tall as its links, so it could not scroll */
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;   /* scrolling the menu no longer scrolls the page behind it */
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    visibility: hidden;
+    transition: transform .22s ease, visibility 0s linear .22s;
+  }
+  .sidebar.open { visibility: visible; transition: transform .22s ease; }
+  .side-foot { margin-top: 12px; }
+  .scrim { touch-action: none; }   /* the dark area behind the menu does not scroll the page */
+
+  .app-body { padding: 12px; gap: 12px; }
+  .main-panel { padding: 14px; border-radius: 18px; }
+  .page-head > * { min-width: 0; }
+  .appbar-row { gap: 10px; }
+}
+
+@media (max-width: 760px) {
+  /* 16px stops iPhones from zooming in when a field is tapped */
+  input, select, textarea, .table td input, .table td select, .table td textarea { font-size: 16px; }
+  .toolbar > input, .toolbar-right, .toolbar-right input, .toolbar-right select, .filters-row .field { width: 100%; max-width: 100%; }
+  .toolbar-right > * { flex: 1 1 140px; }
+  .hero { padding: 24px 20px; }
+  .hero h1 { font-size: clamp(26px, 7.5vw, 34px); }
+  .btn { min-height: 42px; }
+}
+
+@media (max-width: 400px) {
+  .app-body { padding: 8px; }
+  .main-panel { padding: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) { .sidebar, .sidebar.open { transition: none; } }

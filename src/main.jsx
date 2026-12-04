@@ -11,6 +11,7 @@ import './hrms.css'
 import './light.css'
 import './auth.css'
 import './logos.css'
+import './mobile.css'
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
